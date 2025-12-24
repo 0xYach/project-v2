@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  book-tracker:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./covers:/app/covers
+      - ./books.db:/app/books.db
+      - ./logo:/app/logo
+    environment:
+      - PORT=8000
+      - DB_FILE=books.db
+      - COVERS_DIR=covers
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
